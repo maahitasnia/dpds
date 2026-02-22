@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Time Clock - DPDS</title>
+
+  <!-- fonts -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Nunito+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Page styles -->
+  <link rel="stylesheet" href="../../styles/employee_window.css" />
+  <link rel="stylesheet" href="../../styles/timeclock.css" />
+</head>
+<body class="employee-window-page">
+  <!-- Header Navigation -->
+  <header class="main-header">
+    <div class="header-container">
+      <div class="header-left">
+        <div class="welcome-section">
+          <span class="welcome-text">Welcome back, <span id="employeeName">Loading...</span></span>
+        </div>
+      </div>
+      
+      <nav class="header-nav">
+        <a href="../employee_window.html" class="nav-link" data-page="dashboard">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/>
+          </svg>
+          Dashboard
+        </a>
+        <a href="profile.html" class="nav-link" data-page="profile">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+          </svg>
+          Profile
+        </a>
+        <a href="tasks.html" class="nav-link" data-page="tasks">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/>
+          </svg>
+          Tasks
+        </a>
+        <a href="calendar.html" class="nav-link" data-page="calendar">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M19 3h-4.18C14.4 1.84 13.3 1 12 1c-1.3 0-2.4.84-2.82 2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 0c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm2 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/>
+          </svg>
+          Calendar
+        </a>
+        <a href="timeclock.html" class="nav-link active" data-page="timeclock">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/>
+          </svg>
+          Time Clock
+        </a>
+        <a href="insights.html" class="nav-link" data-page="insights">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z"/>
+          </svg>
+          Insights
+        </a>
+        <a href="leaderboard.html" class="nav-link" data-page="leaderboard">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M3 17v2h6v-2H3zM3 5v2h10V5H3zm10 16v-2h8v-2h-8v-2h-2v6h2zM7 9v2H3v2h4v2h2V9H7zm14 4v-2H11v2h10zm-6-4h2V7h4V5h-4V3h-2v6z"/>
+          </svg>
+          Leaderboard
+        </a>
+        <a href="announcements.html" class="nav-link" data-page="announcements">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-7 9h-2V5h2v6zm0 4h-2v-2h2v2z"/>
+          </svg>
+          Announcements
+        </a>
+      </nav>
+
+      <div class="header-right">
+        <div class="user-menu">
+          <button class="logout-btn" id="logoutBtn">
+            <svg class="logout-icon" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.59L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/>
+            </svg>
+            Logout
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="container">
+      <!-- Page Header -->
+      <div class="page-header">
+        <h1 class="page-title">Time Clock</h1>
+        <p class="page-subtitle">Track your work hours and breaks</p>
+      </div>
+
+      <!-- Current Status Card -->
+      <div class="status-card">
+        <div class="status-header">
+          <div class="status-icon">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/>
+            </svg>
+          </div>
+          <div class="status-info">
+            <div class="status-label">Current Status</div>
+            <div class="status-value" id="statusBadge">CLOCKED OUT</div>
+          </div>
+          <div class="status-time" id="currentTimeDisplay">00:00:00 <span class="timezone">BDT</span></div>
+        </div>
+        <div class="status-details">
+          <div class="detail-item">
+            <span class="detail-label">Last Punch:</span>
+            <span class="detail-value" id="lastPunchTime">--:-- --</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Today's Date:</span>
+            <span class="detail-value" id="currentDate">Loading...</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Punch Controls -->
+      <div class="controls-grid">
+        <!-- Clock In/Out -->
+        <div class="control-card">
+          <div class="control-header">
+            <h3 class="control-title">Clock Control</h3>
+            <svg class="control-icon" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+            </svg>
+          </div>
+          <div class="control-buttons">
+            <button class="btn btn-primary btn-large" id="punchInBtn">
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+              </svg>
+              Clock In
+              <span class="btn-subtitle">Start your work day</span>
+            </button>
+            <button class="btn btn-secondary btn-large" id="punchOutBtn" disabled>
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+              </svg>
+              Clock Out
+              <span class="btn-subtitle">End your work day</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Break Controls -->
+        <div class="control-card">
+          <div class="control-header">
+            <h3 class="control-title">Break Control</h3>
+            <svg class="control-icon" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/>
+            </svg>
+          </div>
+          
+          <!-- Active Break Indicator -->
+          <div class="active-break-indicator" id="activeBreakIndicator" style="display: none;">
+            <div class="break-active-icon">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/>
+              </svg>
+            </div>
+            <div class="break-active-info">
+              <div class="break-active-label">Active Break</div>
+              <div class="break-active-type" id="activeBreakType">LUNCH</div>
+            </div>
+          </div>
+
+          <!-- Break Status -->
+          <div class="break-status-grid">
+            <div class="break-status-item">
+              <div class="break-status-label">Lunch Status</div>
+              <div class="break-status-value" id="lunchStatus">NOT TAKEN</div>
+            </div>
+            <div class="break-status-item">
+              <div class="break-status-label">Short Breaks</div>
+              <div class="break-status-value" id="shortBreakCount">0</div>
+            </div>
+          </div>
+
+          <!-- Break Buttons -->
+          <div class="break-controls">
+            <div class="break-control-group">
+              <div class="break-control-header">
+                <svg class="break-control-icon" viewBox="0 0 24 24" fill="currentColor" style="width: 24px; height: 24px; color: #f59e0b;">
+                  <path d="M11 9H9V2H7v7H5V2H3v7c0 2.12 1.66 3.84 3.75 3.97V22h2.5v-9.03C11.34 12.84 13 11.12 13 9V2h-2v7zm5-3v8h2.5v8H21V2c-2.76 0-5 2.24-5 4z"/>
+                </svg>
+                <div class="break-control-title">Lunch Break</div>
+              </div>
+              <div class="break-control-buttons">
+                <button class="btn btn-success btn-small" id="lunchStartBtn">
+                  <svg class="btn-icon-small" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M8 5v14l11-7z"/>
+                  </svg>
+                  Start
+                </button>
+                <button class="btn btn-danger btn-small" id="lunchEndBtn" disabled>
+                  <svg class="btn-icon-small" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/>
+                  </svg>
+                  End
+                </button>
+              </div>
+            </div>
+
+            <div class="break-control-group">
+              <div class="break-control-header">
+                <svg class="break-control-icon" viewBox="0 0 24 24" fill="currentColor" style="width: 24px; height: 24px; color: #8b5cf6;">
+                  <path d="M20 3H4v10c0 2.21 1.79 4 4 4h6c2.21 0 4-1.79 4-4v-3h2c1.11 0 2-.9 2-2V5c0-1.11-.89-2-2-2zm0 5h-2V5h2v3zM4 19h16v2H4z"/>
+                </svg>
+                <div class="break-control-title">Short Break</div>
+              </div>
+              <div class="break-control-buttons">
+                <button class="btn btn-success btn-small" id="shortStartBtn">
+                  <svg class="btn-icon-small" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M8 5v14l11-7z"/>
+                  </svg>
+                  Start
+                </button>
+                <button class="btn btn-danger btn-small" id="shortEndBtn" disabled>
+                  <svg class="btn-icon-small" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/>
+                  </svg>
+                  End
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats and Activity -->
+      <div class="stats-activity-grid">
+        <!-- Today's Summary -->
+        <div class="stats-card">
+          <div class="stats-header">
+            <h3 class="stats-title">Today's Summary</h3>
+            <svg class="stats-icon" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M19 3h-4.18C14.4 1.84 13.3 1 12 1c-1.3 0-2.4.84-2.82 2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 0c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm2 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/>
+            </svg>
+          </div>
+          <div class="stats-grid">
+            <div class="stat-item">
+              <div class="stat-value" id="hoursWorked">0</div>
+              <div class="stat-label">Hours Worked</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-value" id="minutesWorked">0</div>
+              <div class="stat-label">Minutes Worked</div>
+            </div>
+            <div class="stat-item highlight">
+              <div class="stat-value" id="punchCount">0</div>
+              <div class="stat-label">Total Punches</div>
+            </div>
+          </div>
+          <div class="break-summary">
+            <div class="break-summary-label">Lunch Break</div>
+            <div class="break-summary-value" id="breakStatus">NOT TAKEN</div>
+          </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="activity-card">
+          <div class="activity-header">
+            <h3 class="activity-title">Recent Activity</h3>
+            <svg class="activity-icon" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm1-10.06L14.06 11l1.06-1.06L16.18 11l-1.06 1.06-1.06 1.06-1.06-1.06L12 12.12l-1.06-1.06-1.06-1.06 1.06-1.06 1.06-1.06zM7.94 11L9 12.06 10.06 11 9 9.94 7.94 11z"/>
+            </svg>
+          </div>
+          <div class="activity-list" id="activityLog">
+            <div class="no-activity">No activity recorded today</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Back Button (Removed as requested) -->
+    </div>
+  </main>
+
+  <!-- Confirmation Modal -->
+  <div class="confirmation-modal" id="confirmationModal">
+    <div class="confirmation-content">
+      <div class="confirmation-header">
+        <h3 id="confirmationTitle">Confirm Punch</h3>
+        <button class="close-btn" onclick="closeConfirmationModal()">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+          </svg>
+        </button>
+      </div>
+      <div class="confirmation-body">
+        <div class="confirmation-message" id="confirmationMessage">
+          Are you sure you want to punch in?
+        </div>
+        <div class="confirmation-time" id="confirmationTime">
+          Current Time: 00:00:00
+        </div>
+        <div class="confirmation-actions">
+          <button class="btn btn-secondary" id="cancelPunch">Cancel</button>
+          <button class="btn btn-primary" id="confirmPunch">Confirm</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Authentication Script -->
+  <script src="../../scripts/auth.js"></script>
+  
+  <!-- Page script -->
+  <script src="../../scripts/timeclock.js"></script>
+  
+  <!-- Header functionality -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Initialize authentication
+      initAuth({ nameElementId: 'employeeName' });
+    });
+  </script>
+</body>
+</html>

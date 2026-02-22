@@ -1,0 +1,239 @@
+/* --------------- Base & Reset --------------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #87CEEB 0%, #B0E2FF 100%);
+  padding: 20px;
+  overflow: hidden;
+  position: relative;
+}
+
+/* --------------- Waving Animation Background --------------- */
+.wave-background {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  overflow: hidden;
+}
+
+.wave {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 200%;
+  height: 500px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 45%;
+  animation: waveAnimation 15s infinite linear;
+  z-index: -1;
+}
+
+.wave:nth-child(1) {
+  animation-delay: 0s;
+  opacity: 0.5;
+  bottom: -50px;
+}
+
+.wave:nth-child(2) {
+  animation-delay: 2s;
+  opacity: 0.3;
+  bottom: -100px;
+  border-radius: 40%;
+}
+
+.wave:nth-child(3) {
+  animation-delay: 4s;
+  opacity: 0.2;
+  bottom: -150px;
+  border-radius: 50%;
+}
+
+@keyframes waveAnimation {
+  0% {
+    transform: translateX(0) rotate(0deg);
+  }
+  50% {
+    transform: translateX(-25%) rotate(180deg);
+  }
+  100% {
+    transform: translateX(-50%) rotate(360deg);
+  }
+}
+
+/* --------------- Login Wrapper - Slide Up Animation --------------- */
+.login-wrapper {
+  width: 100%;
+  max-width: 320px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 10;
+  animation: slideUp 0.8s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* --------------- Portal Logo --------------- */
+.portal-logo {
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.logo-img {
+  max-width: 80px;
+  height: auto;
+  filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.1));
+}
+
+/* --------------- Portal Title --------------- */
+.portal-title {
+  text-align: center;
+  margin-bottom: 30px;
+  color: white;
+}
+
+.portal-title h1 {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+/* --------------- Login Form --------------- */
+.login-form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* --------------- Input Groups --------------- */
+.input-group {
+  position: relative;
+  width: 100%;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 14px 15px 14px 45px;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 6px;
+  font-size: 15px;
+  transition: all 0.3s;
+  background-color: rgba(255, 255, 255, 0.15);
+  color: white;
+}
+
+.input-group input:focus {
+  outline: none;
+  border-color: white;
+  background-color: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+}
+
+.input-group input::placeholder {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.input-icon {
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 16px;
+}
+
+/* --------------- Login Button --------------- */
+.login-btn {
+  width: 100%;
+  padding: 14px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 6px;
+  color: #5D9CEC;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  margin-top: 5px;
+  letter-spacing: 0.5px;
+}
+
+.login-btn:hover {
+  background: white;
+  border-color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.login-btn:active {
+  transform: scale(0.97);
+}
+
+/* --------------- Forgot Password Section --------------- */
+.forgot-password {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 15px;
+  font-size: 14px;
+}
+
+.forgot-checkbox {
+  display: flex;
+  align-items: center;
+  color: white;
+  cursor: pointer;
+}
+
+.forgot-checkbox input {
+  margin-right: 8px;
+  accent-color: white;
+}
+
+.forgot-link {
+  color: white;
+  text-decoration: none;
+  transition: all 0.2s;
+}
+
+.forgot-link:hover {
+  text-decoration: underline;
+}
+
+/* --------------- Responsive Design --------------- */
+@media (max-width: 480px) {
+  .login-wrapper {
+    max-width: 280px;
+  }
+
+  .portal-title h1 {
+    font-size: 20px;
+  }
+
+  .logo-img {
+    max-width: 70px;
+  }
+}

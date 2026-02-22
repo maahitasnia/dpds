@@ -1,0 +1,953 @@
+/* ========== PROFESSIONAL STYLING OVERRIDES ========== */
+/* These rules MUST come FIRST to override retro styling */
+
+html, body { 
+    min-height: 100vh;
+    background-color: #B3D9FF !important;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+    color: #2d3748;
+    background-color: #B3D9FF !important;
+    background-image: none !important;
+    display: block !important;
+    padding: 0 !important;
+    margin: 0;
+    min-height: 100vh;
+    width: 100%;
+    place-items: unset !important;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+}
+
+.main-content {
+    background-color: transparent;
+    min-height: 100vh;
+    width: 100%;
+}
+
+.page-header {
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid #e2e8f0;
+}
+
+.page-title {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: #1a365d;
+    margin: 0 0 0.5rem 0;
+}
+
+.page-subtitle {
+    color: #2d3748;
+    font-size: 1rem;
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+}
+
+.dashboard-grid {
+    display: grid;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+    width: 100%;
+    grid-template-columns: 1fr;
+}
+
+/* Hide retro window styling */
+.window {
+    display: contents !important;
+    width: 100% !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+.titlebar {
+    display: none !important;
+}
+
+.content {
+    padding: 0 !important;
+    display: contents !important;
+}
+
+.back-btn {
+    display: none !important;
+}
+
+/* Professional calendar styling */
+.calendar-header {
+    background: rgba(255, 255, 255, 0.9) !important;
+    backdrop-filter: blur(20px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.9) !important;
+    border-radius: 1rem !important;
+    padding: 1.5rem !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08), 
+                0 1px 3px rgba(0, 0, 0, 0.05) !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.calendar-header:hover {
+    background: rgba(255, 255, 255, 1) !important;
+    border-color: rgba(255, 255, 255, 1) !important;
+    transform: translateY(-4px) !important;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1) !important;
+}
+
+.month-year {
+    font-family: 'DM Sans', sans-serif !important;
+    font-size: 1.5rem !important;
+    font-weight: 700 !important;
+    color: #1a365d !important;
+    letter-spacing: 0 !important;
+}
+
+.nav-btn {
+    font-family: 'Inter', sans-serif !important;
+    font-size: 0.875rem !important;
+    font-weight: 500 !important;
+    padding: 0.5rem 1rem !important;
+    background: #2563eb !important;
+    color: white !important;
+    border-radius: 0.5rem !important;
+    transition: all 0.2s ease !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+}
+
+.nav-btn:hover {
+    background: #1d4ed8 !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1) !important;
+}
+
+.calendar-stats {
+    background: rgba(255, 255, 255, 0.9) !important;
+    backdrop-filter: blur(20px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.9) !important;
+    border-radius: 1rem !important;
+    padding: 1.5rem !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08), 
+                0 1px 3px rgba(0, 0, 0, 0.05) !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.calendar-stats:hover {
+    background: rgba(255, 255, 255, 1) !important;
+    border-color: rgba(255, 255, 255, 1) !important;
+    transform: translateY(-4px) !important;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1) !important;
+}
+
+.calendar-stat {
+    background: #f8fafc !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 0.5rem !important;
+}
+
+.calendar-stat .stat-number {
+    font-family: 'DM Sans', sans-serif !important;
+    color: #2563eb !important;
+}
+
+.calendar-stat .stat-label {
+    font-family: 'Inter', sans-serif !important;
+    font-size: 0.875rem !important;
+    color: #2d3748 !important;
+    text-transform: none !important;
+}
+
+.calendar-container {
+    background: rgba(255, 255, 255, 0.9) !important;
+    backdrop-filter: blur(20px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.9) !important;
+    border-radius: 1rem !important;
+    padding: 1.5rem !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08), 
+                0 1px 3px rgba(0, 0, 0, 0.05) !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.calendar-container:hover {
+    background: rgba(255, 255, 255, 1) !important;
+    border-color: rgba(255, 255, 255, 1) !important;
+    transform: translateY(-4px) !important;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1) !important;
+}
+
+.weekday {
+    font-family: 'Inter', sans-serif !important;
+    font-size: 0.75rem !important;
+    font-weight: 600 !important;
+    color: #64748b !important;
+    background: #f8fafc !important;
+    text-transform: uppercase !important;
+}
+
+.calendar-day {
+    background: white !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 0.5rem !important;
+}
+
+.calendar-day:hover {
+    border-color: #2563eb !important;
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1) !important;
+}
+
+.calendar-day.today {
+    border-color: #2563eb !important;
+    background: rgba(37, 99, 235, 0.05) !important;
+}
+
+.day-number {
+    font-family: 'DM Sans', sans-serif !important;
+    font-size: 1rem !important;
+    font-weight: 600 !important;
+    color: #1a365d !important;
+}
+
+.calendar-day.today .day-number {
+    background: #2563eb !important;
+    color: white !important;
+    padding: 0.25rem 0.5rem !important;
+    border-radius: 0.25rem !important;
+}
+
+.task-indicator {
+    font-family: 'Inter', sans-serif !important;
+    font-size: 0.75rem !important;
+    background: rgba(37, 99, 235, 0.1) !important;
+    color: #2563eb !important;
+    border: 1px solid rgba(37, 99, 235, 0.2) !important;
+}
+
+.more-tasks {
+    font-family: 'Inter', sans-serif !important;
+    font-size: 0.75rem !important;
+    color: #64748b !important;
+}
+
+/* Modal professional styling */
+.modal-content {
+    background: white !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 0.75rem !important;
+    box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1) !important;
+}
+
+.modal-header {
+    background: white !important;
+    border-bottom: 1px solid #e2e8f0 !important;
+}
+
+.modal-header h3 {
+    font-family: 'DM Sans', sans-serif !important;
+    font-size: 1.25rem !important;
+    font-weight: 600 !important;
+    color: #1a365d !important;
+    letter-spacing: 0 !important;
+}
+
+.close-btn {
+    font-family: 'Inter', sans-serif !important;
+    font-size: 1.5rem !important;
+    color: #64748b !important;
+}
+
+.day-task-item {
+    background: #f8fafc !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 0.5rem !important;
+}
+
+.day-task-item:hover {
+    border-color: #2563eb !important;
+}
+
+.day-task-title {
+    font-family: 'Inter', sans-serif !important;
+    font-size: 0.875rem !important;
+    font-weight: 500 !important;
+    color: #1a365d !important;
+}
+
+.day-task-info,
+.day-task-details {
+    font-family: 'Inter', sans-serif !important;
+    font-size: 0.875rem !important;
+    color: #2d3748 !important;
+}
+
+.no-tasks {
+    font-family: 'Inter', sans-serif !important;
+    font-size: 1rem !important;
+    color: #94a3b8 !important;
+}
+
+/* ========== END PROFESSIONAL OVERRIDES ========== */
+
+/* --------------- Base & background --------------- */
+* { 
+    box-sizing: border-box; 
+    margin: 0; 
+    padding: 0; 
+}
+
+:root{
+    --grid-color: rgba(255,255,255,0.25);
+    --window-bg: #0a0a0a;
+    --window-border: #4a4a4a;
+    --titlebar-border: #2a2a2a;
+    --text-primary: #ffffff;
+    --button-bg: #55c7cc;
+    --button-bg-hover: #4db7bd;
+    --button-shadow: rgba(0,0,0,0.6);
+    --button-bottom: #4a3dcc;
+    --card-bg: #0f0f10;
+    --card-border: #5a5a5a;
+    --card-hover: #1a1a1a;
+    --high-priority: #cc3d4a;
+    --medium-priority: #f5c644;
+    --low-priority: #31d158;
+    --completed-color: #28a745;
+    --highlight: #4a3dcc;
+    --today-color: #7de3f6;
+}
+
+/* Create the prominent grid background */
+html, body { 
+    min-height: 100vh;
+    background-color: #000;
+}
+
+body{
+    display: grid;
+    place-items: center;
+    color: var(--text-primary);
+    background-image:
+        linear-gradient(var(--grid-color) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+    background-size: clamp(20px, 4vmin, 35px) clamp(20px, 4vmin, 35px);
+    background-position: -1px -1px;
+    font-family: "Press Start 2P", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    padding: clamp(8px, 2.5vmin, 20px);
+    width: 100%;
+    overflow-y: auto;
+}
+
+/* --------------- Window --------------- */
+.window{
+    width: min(900px, 95vw); /* Slightly smaller */
+    background: var(--window-bg);
+    border: 2px solid var(--window-border);
+    border-radius: clamp(8px, 1.7vmin, 12px);
+    box-shadow: 
+        0 0 0 1px rgba(255,255,255,0.05) inset,
+        0 8px 30px rgba(0,0,0,0.9);
+    overflow: visible;
+    display: block;
+}
+
+/* Titlebar */
+.titlebar{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: clamp(12px, 2vmin, 16px) clamp(14px, 2vmin, 18px);
+    border-bottom: 2px solid var(--titlebar-border);
+    background: rgba(20, 20, 20, 0.9);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.title{
+    font-size: clamp(14px, 3vmin, 20px); /* Slightly smaller */
+    letter-spacing: clamp(0.7px, 0.5vmin, 1.7px);
+    color: #ffffff;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+}
+
+/* Traffic lights */
+.traffic{
+    display: inline-flex;
+    gap: clamp(5px, 1vmin, 8px);
+}
+.dot{
+    width: clamp(10px, 2vmin, 14px); /* Slightly smaller */
+    height: clamp(10px, 2vmin, 14px);
+    border-radius: 50%;
+    display: inline-block;
+    box-shadow: 
+        0 1px 2px rgba(255,255,255,0.3) inset,
+        0 2px 4px rgba(0,0,0,0.5);
+    border: 1px solid rgba(0,0,0,0.3);
+}
+.green{ background:#31d158; }
+.yellow{ background:#f5c644; }
+.red{ background:#ff6b4a; }
+
+/* --------------- Content --------------- */
+.content{
+    padding: clamp(18px, 3.5vmin, 25px) clamp(20px, 3.5vmin, 28px) clamp(20px, 3.5vmin, 28px);
+    display: grid;
+    gap: clamp(18px, 2.5vmin, 22px); /* Slightly less spacing */
+}
+
+/* Calendar Header */
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--card-bg);
+    border: 2px solid var(--card-border);
+    border-radius: clamp(6px, 1.5vmin, 10px);
+    padding: clamp(14px, 2.5vmin, 18px);
+    box-shadow: 
+        0 3px 6px rgba(0,0,0,0.3),
+        inset 0 1px 0 rgba(255,255,255,0.05);
+}
+
+.month-year {
+    font-family: "Press Start 2P", sans-serif;
+    font-size: clamp(14px, 2.5vmin, 18px); /* Slightly smaller */
+    color: #55c7cc;
+    text-align: center;
+    flex: 1;
+}
+
+.nav-btn {
+    font-family: "Press Start 2P", sans-serif;
+    font-size: clamp(10px, 1.5vmin, 12px); /* Slightly smaller */
+    padding: clamp(10px, 1.8vmin, 14px) clamp(16px, 2.5vmin, 20px);
+    color: #041516;
+    background: var(--button-bg);
+    border: none;
+    border-radius: clamp(4px, 1vmin, 8px);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+}
+
+.nav-btn:hover {
+    background: var(--button-bg-hover);
+    transform: translateY(-2px);
+}
+
+.nav-btn:active {
+    transform: translateY(0);
+}
+
+/* Calendar Stats */
+.calendar-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); /* Slightly smaller */
+    gap: clamp(12px, 1.8vmin, 16px);
+    background: var(--card-bg);
+    border: 2px solid var(--card-border);
+    border-radius: clamp(6px, 1.5vmin, 10px);
+    padding: clamp(14px, 2.5vmin, 18px);
+}
+
+.calendar-stat {
+    text-align: center;
+    padding: clamp(12px, 2vmin, 16px);
+    background: rgba(20, 20, 20, 0.8);
+    border: 2px solid var(--card-border);
+    border-radius: clamp(4px, 1vmin, 8px);
+    transition: all 0.3s ease;
+}
+
+.calendar-stat:hover {
+    border-color: #55c7cc;
+    transform: translateY(-2px);
+}
+
+.calendar-stat.highlight {
+    border-color: var(--highlight);
+    background: rgba(74, 61, 204, 0.1);
+}
+
+.calendar-stat .stat-number {
+    font-family: "Press Start 2P", sans-serif;
+    font-size: clamp(18px, 3.5vmin, 24px); /* Slightly smaller */
+    color: #55c7cc;
+    margin-bottom: clamp(6px, 1vmin, 10px);
+}
+
+.calendar-stat.highlight .stat-number {
+    color: var(--highlight);
+}
+
+.calendar-stat .stat-label {
+    font-family: "VT323", monospace;
+    font-size: clamp(16px, 2.5vmin, 20px); /* Slightly smaller */
+    color: #aaaaaa;
+}
+
+/* Calendar Container */
+.calendar-container {
+    background: var(--card-bg);
+    border: 2px solid var(--card-border);
+    border-radius: clamp(6px, 1.5vmin, 10px);
+    padding: clamp(14px, 2.5vmin, 18px);
+    box-shadow: 
+        0 3px 6px rgba(0,0,0,0.3),
+        inset 0 1px 0 rgba(255,255,255,0.05);
+}
+
+/* Weekdays */
+.weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: clamp(4px, 0.8vmin, 8px);
+    margin-bottom: clamp(10px, 1.8vmin, 14px);
+}
+
+.weekday {
+    font-family: "Press Start 2P", sans-serif;
+    font-size: clamp(10px, 1.5vmin, 14px); /* Slightly smaller */
+    color: #55c7cc;
+    text-align: center;
+    padding: clamp(6px, 1vmin, 10px);
+    background: rgba(20, 20, 20, 0.8);
+    border-radius: clamp(3px, 0.8vmin, 6px);
+}
+
+/* Calendar Grid */
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: clamp(4px, 0.8vmin, 8px);
+    min-height: 450px; /* Slightly shorter */
+}
+
+.calendar-day {
+    background: rgba(20, 20, 20, 0.8);
+    border: 2px solid var(--card-border);
+    border-radius: clamp(4px, 1vmin, 8px);
+    padding: clamp(10px, 1.5vmin, 14px);
+    min-height: 100px; /* Slightly shorter */
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+.calendar-day:hover {
+    border-color: #55c7cc;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+}
+
+.calendar-day.other-month {
+    opacity: 0.4;
+    background: rgba(20, 20, 20, 0.4);
+}
+
+.calendar-day.today {
+    border-color: var(--today-color);
+    background: rgba(125, 227, 246, 0.1);
+}
+
+.day-number {
+    font-family: "Press Start 2P", sans-serif;
+    font-size: clamp(12px, 2vmin, 16px); /* Slightly smaller */
+    color: #ffffff;
+    margin-bottom: clamp(4px, 0.8vmin, 8px);
+    font-weight: bold;
+}
+
+.calendar-day.today .day-number {
+    background: var(--today-color);
+    color: #000;
+    padding: 3px 6px;
+    border-radius: 3px;
+    display: inline-block;
+}
+
+/* Task Indicators - SLIGHTLY SMALLER */
+.task-indicators {
+    display: flex;
+    flex-direction: column;
+    gap: 4px; /* Slightly less spacing */
+    flex: 1;
+    overflow: hidden;
+}
+
+.task-indicator {
+    font-family: "VT323", monospace;
+    font-size: clamp(12px, 1.8vmin, 16px) !important;
+    padding: clamp(4px, 0.8vmin, 6px) clamp(6px, 1vmin, 8px);
+    border-radius: clamp(3px, 0.8vmin, 5px);
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+    line-height: 1.2;
+    border: 1px solid rgba(255,255,255,0.2);
+    background: rgba(85, 199, 204, 0.15);
+    color: #ffffff;
+}
+
+.task-indicator.completed-task,
+.day-task-title.completed-task {
+    text-decoration: line-through;
+    opacity: 0.6;
+}
+
+.task-indicator.overdue-task,
+.day-task-title.overdue-task {
+    color: #d9534f;
+    font-weight: 600;
+}
+
+.task-indicator.pending-task,
+.day-task-title.pending-task {
+    color: #ffffff;
+}
+
+.more-tasks {
+    font-family: "VT323", monospace;
+    font-size: clamp(10px, 1.5vmin, 14px); /* Slightly smaller */
+    color: #888;
+    margin-top: 4px;
+    text-align: center;
+}
+
+/* Legend styles removed - no longer using priority color coding */
+
+/* Back Button */
+.back-btn {
+    font-family: "Press Start 2P", system-ui, sans-serif;
+    letter-spacing: clamp(0.5px, 0.5vmin, 1px);
+    font-size: clamp(10px, 1.8vmin, 14px); /* Slightly smaller */
+    padding: clamp(12px, 2.2vmin, 16px) clamp(20px, 3.5vmin, 28px);
+    color: #041516;
+    background: var(--button-bg);
+    border: none;
+    border-radius: clamp(6px, 1.5vmin, 10px);
+    cursor: pointer;
+    transition: all 0.2s ease !important;
+    box-shadow: 
+        0 4px 0 var(--button-bottom),
+        0 6px 12px var(--button-shadow);
+    text-shadow: 0 1px 1px rgba(255,255,255,0.3);
+    outline: none !important;
+    margin-top: clamp(12px, 2.2vmin, 16px);
+    width: 100%;
+}
+
+.back-btn:hover {
+    background: var(--button-bg-hover);
+    transform: translateY(-2px);
+    box-shadow: 
+        0 6px 0 var(--button-bottom),
+        0 8px 16px var(--button-shadow);
+}
+
+.back-btn:active {
+    transform: translateY(2px);
+    box-shadow: 
+        0 2px 0 var(--button-bottom),
+        0 4px 8px var(--button-shadow);
+}
+
+/* The rest of your CSS remains the same... */
+/* Modal styles, mobile adjustments, etc. stay as they were */
+
+/* Modal Styles - MUCH LARGER TEXT */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.9); /* Darker backdrop */
+    backdrop-filter: blur(4px);
+}
+
+.modal-content {
+    background: var(--window-bg);
+    border: 2px solid var(--window-border);
+    border-radius: clamp(8px, 1.7vmin, 12px);
+    margin: 5% auto;
+    padding: 0;
+    width: min(700px, 90vw); /* Wider modal */
+    max-height: 80vh;
+    overflow-y: auto;
+    box-shadow: 0 15px 50px rgba(0,0,0,0.9);
+    animation: modalSlideIn 0.3s ease;
+}
+
+@keyframes modalSlideIn {
+    from { transform: translateY(-50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: clamp(20px, 3vmin, 25px);
+    border-bottom: 2px solid var(--titlebar-border);
+    background: rgba(20, 20, 20, 0.9);
+}
+
+.modal-header h3 {
+    font-family: "Press Start 2P", sans-serif;
+    font-size: clamp(16px, 2.5vmin, 22px); /* Much larger modal title */
+    color: #55c7cc;
+    letter-spacing: 0.8px;
+}
+
+.close-btn {
+    font-family: "VT323", monospace;
+    font-size: clamp(24px, 4vmin, 32px); /* Larger close button */
+    color: #ffffff;
+    cursor: pointer;
+    transition: color 0.3s ease;
+    padding: 5px;
+}
+
+.close-btn:hover {
+    color: #55c7cc;
+    background: rgba(85, 199, 204, 0.1);
+    border-radius: 4px;
+}
+
+.modal-body {
+    padding: clamp(20px, 3vmin, 25px);
+}
+
+/* Day Tasks in Modal - MUCH LARGER */
+.day-task-item {
+    background: rgba(20, 20, 20, 0.8);
+    border: 2px solid var(--card-border);
+    border-radius: clamp(6px, 1.5vmin, 10px);
+    padding: clamp(15px, 2.5vmin, 20px);
+    margin-bottom: clamp(12px, 2vmin, 16px);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.day-task-item:hover {
+    border-color: #55c7cc;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+}
+
+.day-task-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: clamp(10px, 1.5vmin, 14px);
+}
+
+.day-task-title {
+    font-family: "Press Start 2P", sans-serif;
+    font-size: clamp(12px, 2vmin, 16px); /* Much larger task titles */
+    color: #ffffff;
+    flex: 1;
+    margin-right: clamp(12px, 2vmin, 16px);
+    line-height: 1.4;
+}
+
+.day-task-info {
+    font-family: "VT323", monospace;
+    font-size: clamp(14px, 2vmin, 18px);
+    color: #aaaaaa;
+    text-transform: uppercase;
+}
+
+.day-task-details {
+    font-family: "VT323", monospace;
+    font-size: clamp(16px, 2.5vmin, 20px); /* Much larger task details */
+    color: #aaaaaa;
+    line-height: 1.4;
+}
+
+.no-tasks {
+    font-family: "VT323", monospace;
+    font-size: clamp(18px, 3vmin, 24px); /* Larger no-tasks message */
+    color: #888;
+    text-align: center;
+    padding: clamp(30px, 4vmin, 40px);
+}
+
+/* Empty day and loading styles */
+.empty-day {
+    height: 100%;
+    background: rgba(20, 20, 20, 0.3);
+    border-radius: 4px;
+}
+
+.no-tasks-indicator {
+    font-family: "VT323", monospace;
+    font-size: clamp(14px, 2vmin, 18px); /* Larger no-tasks indicator */
+    color: #666;
+    text-align: center;
+    padding: 10px;
+}
+
+.loading-message {
+    text-align: center;
+    padding: 50px;
+    color: #888;
+    font-family: "VT323", monospace;
+    font-size: clamp(18px, 3vmin, 24px); /* Larger loading text */
+    grid-column: 1 / -1;
+}
+
+/* Mobile-specific adjustments for larger text */
+@media (max-width: 768px) {
+    .calendar-stats {
+        grid-template-columns: 1fr;
+    }
+    
+    .legend-items {
+        grid-template-columns: 1fr;
+    }
+    
+    .calendar-day {
+        min-height: 100px;
+        padding: 10px;
+    }
+    
+    .task-indicator {
+        font-size: clamp(12px, 1.8vmin, 16px) !important;
+        padding: 4px 6px;
+    }
+}
+
+@media (max-width: 480px) {
+    .calendar-header {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .nav-btn {
+        width: 100%;
+        font-size: 14px;
+    }
+    
+    .calendar-day {
+        min-height: 80px;
+        padding: 8px;
+    }
+    
+    .day-number {
+        font-size: 12px;
+    }
+}
+
+/* Loading and Error Messages */
+.loading-message,
+.error-message {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: clamp(40px, 8vmin, 80px);
+    font-family: "VT323", monospace;
+    font-size: clamp(18px, 3vmin, 24px);
+    color: #aaaaaa;
+}
+
+.loading-message p {
+    animation: pulse 2s infinite;
+}
+
+.error-message p {
+    color: #ff6b4a;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+
+/* Loading Spinner for Calendar */
+.loading-message .loading-spinner {
+    width: 50px;
+    height: 50px;
+    border: 4px solid rgba(85, 199, 204, 0.2);
+    border-top-color: #55c7cc;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 20px;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ====
+====== FORCED NAVIGATION HOVER COLORS - MATCH TASKS PAGE ========== */
+/* Force identical navigation hover colors with !important overrides */
+
+.nav-link {
+    display: flex !important;
+    align-items: center !important;
+    gap: 0.5rem !important;
+    padding: 0.5rem 1rem !important;
+    border-radius: 0.5rem !important;
+    text-decoration: none !important;
+    color: #64748b !important;
+    font-size: 0.875rem !important;
+    font-weight: 500 !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    position: relative !important;
+    overflow: hidden !important;
+}
+
+.nav-link::before {
+    content: '' !important;
+    position: absolute !important;
+    top: 0 !important;
+    left: -100% !important;
+    width: 100% !important;
+    height: 100% !important;
+    background: linear-gradient(90deg, transparent, rgba(37, 99, 235, 0.1), transparent) !important;
+    transition: left 0.5s ease !important;
+}
+
+.nav-link:hover::before {
+    left: 100% !important;
+}
+
+.nav-link:hover {
+    background-color: #f8fafc !important;
+    color: #0f172a !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05) !important;
+}
+
+.nav-link.active {
+    background-color: rgba(37, 99, 235, 0.9) !important;
+    color: #ffffff !important;
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1) !important;
+}
+
+.nav-link.active:hover {
+    background-color: #2563eb !important;
+    transform: translateY(-1px) !important;
+}
+
+.nav-icon {
+    width: 16px !important;
+    height: 16px !important;
+    flex-shrink: 0 !important;
+}

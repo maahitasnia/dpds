@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Employee Portal - DPDS</title>
+
+  <!-- fonts -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Nunito+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Page styles -->
+  <link rel="stylesheet" href="../styles/employee_window.css" />
+  <link rel="stylesheet" href="../styles/employee_portal.css" />
+  
+  <!-- Authentication -->
+  <script src="../scripts/auth.js"></script>
+</head>
+<body class="employee-window-page">
+  <!-- Header Navigation -->
+  <header class="main-header">
+    <div class="header-container">
+      <div class="header-left">
+        <div class="welcome-section">
+          <span class="welcome-text">Welcome back, <span id="employeeName">Employee</span></span>
+        </div>
+      </div>
+      
+      <nav class="header-nav">
+        <a href="#" class="nav-link active" data-option="dashboard" id="dashboardLink">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/>
+          </svg>
+          Dashboard
+        </a>
+        <a href="#" class="nav-link" data-option="1" id="tasksLink">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/>
+          </svg>
+          Tasks
+        </a>
+        <a href="#" class="nav-link" data-option="2" id="noticeLink">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-7 9h-2V5h2v6zm0 4h-2v-2h2v2z"/>
+          </svg>
+          Notice
+        </a>
+      </nav>
+
+      <div class="header-right">
+        <div class="user-menu">
+          <button class="logout-btn" id="logoutBtn">
+            <svg class="logout-icon" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.59L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/>
+            </svg>
+            Logout
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="container">
+      <!-- Page Header -->
+      <div class="page-header">
+        <h1 class="page-title">Welcome to DPDS Employee Portal</h1>
+        <p class="page-subtitle">Your centralized hub for seamless workflow management</p>
+      </div>
+      
+      <!-- Left-Right Layout Section -->
+      <div class="left-right-section">
+        <div class="left-content">
+          <div class="intro-content">
+            <div class="intro-icon">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+              </svg>
+            </div>
+            <div class="intro-text">
+              <p class="intro-description">Track your tasks, view notices, and monitor your performance. Stay organized and productive with our comprehensive dashboard.</p>
+              <div class="intro-features">
+                <div class="feature-item">
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/>
+                  </svg>
+                  <span>Task Management</span>
+                </div>
+                <div class="feature-item">
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/>
+                  </svg>
+                  <span>Notice Board</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="right-content">
+          <!-- Tasks Box -->
+          <div class="action-box tasks-box scroll-reveal-right" data-target="task_portal">
+            <div class="box-icon blue">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/>
+              </svg>
+            </div>
+            <div class="box-content">
+              <h3 class="box-title">Task Portal</h3>
+              <p class="box-description">Manage and complete your assigned project tasks efficiently</p>
+              <div class="box-stats">
+                <span class="stat-item">
+                  <span class="stat-value" id="taskCount">--</span>
+                  <span class="stat-label">Active Tasks</span>
+                </span>
+              </div>
+            </div>
+            <div class="box-arrow">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Notice Box -->
+          <div class="action-box notice-box scroll-reveal-right" data-target="notice">
+            <div class="box-icon orange">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-7 9h-2V5h2v6zm0 4h-2v-2h2v2z"/>
+              </svg>
+            </div>
+            <div class="box-content">
+              <h3 class="box-title">Notice Board</h3>
+              <p class="box-description">Important announcements and company updates</p>
+              <div class="box-stats">
+                <span class="stat-item">
+                  <span class="stat-value" id="noticeCount">--</span>
+                  <span class="stat-label">New Notices</span>
+                </span>
+              </div>
+            </div>
+            <div class="box-arrow">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Recent Activities Box -->
+          <div class="action-box activities-box scroll-reveal-right">
+            <div class="box-icon green">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/>
+              </svg>
+            </div>
+            <div class="box-content">
+              <h3 class="box-title">Recent Activities</h3>
+              <p class="box-description">Your latest actions and updates</p>
+              <div class="box-stats">
+                <span class="stat-item">
+                  <span class="stat-value" id="activityCount">--</span>
+                  <span class="stat-label">Today</span>
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Task Summary Box -->
+          <div class="action-box summary-box scroll-reveal-right">
+            <div class="box-icon purple">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z"/>
+              </svg>
+            </div>
+            <div class="box-content">
+              <h3 class="box-title">Task Summary</h3>
+              <p class="box-description">Overview of your task completion status</p>
+              <div class="box-stats">
+                <span class="stat-item">
+                  <span class="stat-value" id="completionRate">--%</span>
+                  <span class="stat-label">Completed</span>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dashboard Cards Area with Scroll-Triggered Carousel -->
+      <div class="dashboard-carousel-container">
+        <div class="master-dashboard-card">
+          <!-- Slide 1: Recent Activities -->
+          <div class="dashboard-slide active" data-slide="0">
+            <div class="card-header">
+              <div class="header-content">
+                <h3 class="card-title">Recent Activities</h3>
+                <p class="card-subtitle">Your latest actions and updates</p>
+              </div>
+              <svg class="card-icon" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/>
+              </svg>
+            </div>
+            <div class="card-content">
+              <div class="activity-list" id="activityList">
+                <div class="activity-loading">Loading recent activities...</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 2: Task Summary -->
+          <div class="dashboard-slide" data-slide="1">
+            <div class="card-header">
+              <div class="header-content">
+                <h3 class="card-title">Task Summary</h3>
+                <p class="card-subtitle">Overview of your task status</p>
+              </div>
+              <a href="#" class="card-arrow" data-option="1" title="Go to Tasks">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/>
+                </svg>
+              </a>
+            </div>
+            <div class="card-content">
+              <div class="task-summary">
+                <div class="summary-item">
+                  <div class="summary-icon total">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/>
+                    </svg>
+                  </div>
+                  <div class="summary-content">
+                    <div class="summary-value" id="totalCount">--</div>
+                    <div class="summary-label">Total Tasks</div>
+                  </div>
+                </div>
+                <div class="summary-item">
+                  <div class="summary-icon pending">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                    </svg>
+                  </div>
+                  <div class="summary-content">
+                    <div class="summary-value" id="pendingCount">--</div>
+                    <div class="summary-label">Pending Tasks</div>
+                  </div>
+                </div>
+                <div class="summary-item">
+                  <div class="summary-icon completed">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/>
+                    </svg>
+                  </div>
+                  <div class="summary-content">
+                    <div class="summary-value" id="completedCount">--</div>
+                    <div class="summary-label">Completed</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 3: Quick Actions -->
+          <div class="dashboard-slide" data-slide="2">
+            <div class="card-header">
+              <div class="header-content">
+                <h3 class="card-title">Quick Actions</h3>
+                <p class="card-subtitle">Navigate to your workspace</p>
+              </div>
+            </div>
+            <div class="card-content">
+              <div class="quick-actions-grid">
+                <div class="action-card" data-option="1">
+                  <div class="action-icon blue">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/>
+                    </svg>
+                  </div>
+                  <div class="action-content">
+                    <div class="action-title">Task Portal</div>
+                    <div class="action-description">Manage and complete your assigned project tasks</div>
+                  </div>
+                  <div class="action-arrow">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/>
+                    </svg>
+                  </div>
+                </div>
+
+                <div class="action-card" data-option="2">
+                  <div class="action-icon orange">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-7 9h-2V5h2v6zm0 4h-2v-2h2v2z"/>
+                    </svg>
+                  </div>
+                  <div class="action-content">
+                    <div class="action-title">Notice Board</div>
+                    <div class="action-description">Important announcements and company updates</div>
+                  </div>
+                  <div class="action-arrow">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/>
+                    </svg>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Page script -->
+  <script src="../scripts/employee_portal.js"></script>
+</body>
+</html>

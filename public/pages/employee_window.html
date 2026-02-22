@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Employee Portal - DPDS</title>
+
+  <!-- fonts -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Nunito+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Page styles -->
+  <link rel="stylesheet" href="../styles/employee_window.css" />
+  
+  <!-- Authentication -->
+  <script src="../scripts/auth.js"></script>
+  
+</head>
+<body class="employee-window-page">
+  <!-- Header Navigation -->
+  <header class="main-header">
+    <div class="header-container">
+      <div class="header-left">
+        <div class="welcome-section">
+          <span class="welcome-text">Welcome back, <span id="employeeName">Loading...</span></span>
+        </div>
+      </div>
+      
+      <nav class="header-nav">
+        <a href="#" class="nav-link active" data-page="dashboard">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/>
+          </svg>
+          Dashboard
+        </a>
+        <a href="employee/profile.html" class="nav-link" data-page="profile">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+          </svg>
+          Profile
+        </a>
+        <a href="employee/tasks.html" class="nav-link" data-page="tasks">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/>
+          </svg>
+          Tasks
+        </a>
+        <a href="employee/calendar.html" class="nav-link" data-page="calendar">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M19 3h-4.18C14.4 1.84 13.3 1 12 1c-1.3 0-2.4.84-2.82 2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 0c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm2 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/>
+          </svg>
+          Calendar
+        </a>
+        <a href="employee/timeclock.html" class="nav-link" data-page="timeclock">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/>
+          </svg>
+          Time Clock
+        </a>
+        <a href="employee/insights.html" class="nav-link" data-page="insights">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z"/>
+          </svg>
+          Insights
+        </a>
+        <a href="employee/leaderboard.html" class="nav-link" data-page="leaderboard">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M3 17v2h6v-2H3zM3 5v2h10V5H3zm10 16v-2h8v-2h-8v-2h-2v6h2zM7 9v2H3v2h4v2h2V9H7zm14 4v-2H11v2h10zm-6-4h2V7h4V5h-4V3h-2v6z"/>
+          </svg>
+          Leaderboard
+        </a>
+        <a href="employee/announcements.html" class="nav-link" data-page="announcements">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-7 9h-2V5h2v6zm0 4h-2v-2h2v2z"/>
+          </svg>
+          Announcements
+        </a>
+      </nav>
+
+      <div class="header-right">
+        <div class="user-menu">
+          <button class="logout-btn" id="logoutBtn">
+            <svg class="logout-icon" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.59L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/>
+            </svg>
+            Logout
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="container">
+      <!-- Page Title -->
+      <div class="page-header">
+        <h1 class="page-title">Employee Portal</h1>
+        <p class="page-subtitle">Your productivity dashboard and workspace</p>
+      </div>
+
+      <!-- Stats Cards -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon blue">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/>
+            </svg>
+          </div>
+          <div class="stat-content">
+            <div class="stat-label">Tasks Completed</div>
+            <div class="stat-value" id="tasksCompleted">--/--</div>
+            <div class="stat-progress">
+              <div class="progress-bar">
+                <div class="progress-fill" id="tasksProgress"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon orange">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+            </svg>
+          </div>
+          <div class="stat-content">
+            <div class="stat-label">Due Tasks</div>
+            <div class="stat-value" id="dueTasks">-- tasks</div>
+            <div class="stat-progress">
+              <div class="progress-bar">
+                <div class="progress-fill" id="dueTasksProgress"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon purple">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+            </svg>
+          </div>
+          <div class="stat-content">
+            <div class="stat-label">Points Earned</div>
+            <div class="stat-value" id="pointsEarned">-- pts</div>
+            <div class="stat-progress">
+              <div class="progress-bar">
+                <div class="progress-fill" id="pointsProgress"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dashboard Grid -->
+      <div class="dashboard-grid">
+        <!-- Recent Activity -->
+        <div class="dashboard-card">
+          <div class="card-header">
+            <h3 class="card-title">Recent Task Activity</h3>
+            <svg class="card-icon" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm1-10.06L14.06 11l1.06-1.06L16.18 11l-1.06 1.06-1.06 1.06-1.06-1.06L12 12.12l-1.06-1.06-1.06-1.06 1.06-1.06 1.06-1.06zM7.94 11L9 12.06 10.06 11 9 9.94 7.94 11z"/>
+            </svg>
+          </div>
+          <div class="activity-list" id="activityList">
+            <div class="activity-loading">Loading recent activities...</div>
+          </div>
+        </div>
+
+        <!-- Employee Info -->
+        <div class="dashboard-card">
+          <div class="card-header">
+            <h3 class="card-title">Employee Info</h3>
+            <svg class="card-icon" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+            </svg>
+          </div>
+          <div class="employee-info" id="employeeInfo">
+            <div class="employee-details">
+              <div class="employee-name" id="empName">Loading...</div>
+              <div class="employee-meta">
+                <div class="meta-item">
+                  <span class="meta-label">Employee ID:</span>
+                  <span class="meta-value" id="empId">--</span>
+                </div>
+                <div class="meta-item">
+                  <span class="meta-label">Email:</span>
+                  <span class="meta-value" id="empEmail">--</span>
+                </div>
+                <div class="meta-item">
+                  <span class="meta-label">Position:</span>
+                  <span class="meta-value" id="empPosition">--</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Page script -->
+  <script src="../scripts/employee_window.js"></script>
+</body>
+</html>

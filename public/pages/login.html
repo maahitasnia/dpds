@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DPDS Employee Portal</title>
+  
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Page styles -->
+  <link rel="stylesheet" href="../styles/login.css">
+</head>
+<body>
+  <!-- Waving animation background -->
+  <div class="wave-background">
+    <div class="wave"></div>
+    <div class="wave"></div>
+    <div class="wave"></div>
+  </div>
+
+  <div class="login-wrapper">
+    <!-- Logo -->
+    <div class="portal-logo">
+      <img src="../inspo/52.png" alt="DPDS Logo" class="logo-img">
+    </div>
+
+    <!-- Title -->
+    <div class="portal-title">
+      <h1>DPDS Employee Portal</h1>
+    </div>
+
+    <!-- Login Form -->
+    <form class="login-form">
+      <div class="input-group">
+        <div class="input-icon">
+          <i class="fas fa-user"></i>
+        </div>
+        <input type="text" id="employeeId" placeholder="Employee ID" required>
+      </div>
+
+      <div class="input-group">
+        <div class="input-icon">
+          <i class="fas fa-lock"></i>
+        </div>
+        <input type="password" id="password" placeholder="Password" required>
+      </div>
+
+      <button type="submit" class="login-btn">
+        <i class="fas fa-sign-in-alt"></i> LOGIN
+      </button>
+
+      <div class="forgot-password">
+        <label class="forgot-checkbox">
+          <input type="checkbox" id="remember">
+          <span>Remember me</span>
+        </label>
+        <a href="#" class="forgot-link">Forgot password?</a>
+      </div>
+    </form>
+  </div>
+
+  <!-- Page script -->
+  <script src="../scripts/login.js"></script>
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Notice Board - DPDS</title>
+
+  <!-- fonts -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Nunito+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Page styles -->
+  <link rel="stylesheet" href="../../styles/employee_window.css" />
+  <link rel="stylesheet" href="../../styles/notice.css" />
+  
+  <!-- Authentication -->
+  <script src="../../scripts/auth.js"></script>
+</head>
+<body class="employee-window-page">
+  <!-- Header Navigation (Same as employee_portal) -->
+  <header class="main-header">
+    <div class="header-container">
+      <div class="header-left">
+        <div class="welcome-section">
+          <span class="welcome-text">Welcome back, <span id="employeeName">Employee</span></span>
+        </div>
+      </div>
+      
+      <nav class="header-nav">
+        <a href="../employee_portal.html" class="nav-link" data-option="dashboard">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/>
+          </svg>
+          Dashboard
+        </a>
+        <a href="task_portal.html" class="nav-link" data-option="1">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/>
+          </svg>
+          Tasks
+        </a>
+        <a href="#" class="nav-link active" data-option="2">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-7 9h-2V5h2v6zm0 4h-2v-2h2v2z"/>
+          </svg>
+          Notice
+        </a>
+      </nav>
+
+      <div class="header-right">
+        <div class="user-menu">
+          <button class="logout-btn" id="logoutBtn">
+            <svg class="logout-icon" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.59L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/>
+            </svg>
+            Logout
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="container">
+      <!-- Page Header -->
+      <div class="page-header">
+        <h1 class="page-title">Notice Board</h1>
+        <p class="page-subtitle">Important announcements and company updates</p>
+      </div>
+
+      <!-- Loading State -->
+      <div id="loading" class="loading">
+        <div class="loading-spinner"></div>
+        <p>Loading notices...</p>
+      </div>
+
+      <!-- Notice Content (initially hidden) -->
+      <div id="noticeContent" style="display: none;">
+        <!-- Notice List -->
+        <div class="notices-container">
+          <div class="notices-header">
+            <h3 class="notices-title">Important Notices & Updates</h3>
+          </div>
+          
+          <div class="notices-list" id="noticeList">
+            <!-- Notices will be loaded here by JavaScript -->
+          </div>
+
+          <!-- No Notices Message -->
+          <div class="no-notices" id="noNotices" style="display: none;">
+            <div class="no-notices-icon">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-7 9h-2V5h2v6zm0 4h-2v-2h2v2z"/>
+              </svg>
+            </div>
+            <h3>No notices available</h3>
+            <p>There are no announcements at the moment</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Notice Detail Modal -->
+  <div class="modal" id="noticeModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="modalNoticeTitle">Notice Details</h3>
+        <button class="close-btn" id="closeModal">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="notice-meta-info">
+          <div class="meta-item">
+            <span class="meta-label">Date:</span>
+            <span class="meta-value" id="modalDate"></span>
+          </div>
+        </div>
+        <div class="notice-full-content">
+          <div class="content-text" id="modalContent">
+            <!-- Full notice content will go here -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Page script -->
+  <script src="../../scripts/notice.js"></script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model TaskSubmission {
+  id            String   @id @default(cuid())
+  taskId        String
+  userId        String
+  employeeId    String
+  fileName      String
+  filePath      String
+  fileSize      Int
+  fileType      String
+  isLate        Boolean  @default(false)
+  pointsAwarded Int      @default(0)
+  submittedAt   DateTime @default(now())
+  user          User     @relation(fields: [userId], references: [id])
+
+  @@index([taskId])
+  @@index([userId])
+  @@index([employeeId])
+  @@index([submittedAt])
+}
+
+model User {
+  id                   String                @id @default(cuid())
+  employeeId           String                @unique
+  email                String                @unique
+  name                 String
+  passwordHash         String
+  role                 String                @default("REGULAR")
+  position             String?
+  department           String?
+  joinDate             DateTime?
+  avatar               String?
+  createdAt            DateTime              @default(now())
+  updatedAt            DateTime              @updatedAt
+  points               Int                   @default(0)
+  lastSubmissionAt     DateTime?
+  achievements         Achievement[]
+  breakEntries         BreakEntry[]
+  comments             Comment[]
+  leaderboardSnapshots LeaderboardSnapshot[]
+  submissions          TaskSubmission[]
+  timeEntries          TimeEntry[]
+}
+
+model TimeEntry {
+  id        String    @id @default(cuid())
+  userId    String
+  taskId    String?
+  startedAt DateTime
+  endedAt   DateTime?
+  minutes   Int
+  source    String    @default("local")
+  createdAt DateTime  @default(now())
+  user      User      @relation(fields: [userId], references: [id])
+}
+
+model BreakEntry {
+  id        String    @id @default(cuid())
+  userId    String
+  date      DateTime
+  type      String
+  startedAt DateTime
+  endedAt   DateTime?
+  duration  Int?
+  user      User      @relation(fields: [userId], references: [id])
+
+  @@index([userId])
+  @@index([date])
+}
+
+model Achievement {
+  id          String   @id @default(cuid())
+  userId      String
+  type        String
+  title       String
+  description String?
+  points      Int?
+  earnedAt    DateTime @default(now())
+  metadata    Json?
+  user        User     @relation(fields: [userId], references: [id])
+}
+
+model Comment {
+  id        String   @id @default(cuid())
+  userId    String
+  taskId    String
+  content   String
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id])
+}
+
+model LeaderboardSnapshot {
+  id         String   @id @default(cuid())
+  userId     String
+  rank       Int
+  points     Int
+  period     String
+  snapshotAt DateTime @default(now())
+  user       User     @relation(fields: [userId], references: [id])
+}

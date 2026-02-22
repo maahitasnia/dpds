@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Insights Dashboard - DPDS</title>
+
+  <!-- Professional fonts -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Nunito+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Chart.js for graphs -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Page styles -->
+  <link rel="stylesheet" href="../../styles/employee_window.css" />
+  <link rel="stylesheet" href="../../styles/insights.css" />
+</head>
+<body class="employee-window-page">
+  <!-- Professional Header -->
+  <header class="main-header">
+    <div class="header-container">
+      <div class="header-left">
+        <div class="welcome-section">
+          <span class="welcome-text">Welcome back, <span id="headerEmployeeName">Loading...</span></span>
+        </div>
+      </div>
+      
+      <nav class="header-nav">
+        <a href="../employee_window.html" class="nav-link" data-page="dashboard">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/>
+          </svg>
+          Dashboard
+        </a>
+        <a href="profile.html" class="nav-link" data-page="profile">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+          </svg>
+          Profile
+        </a>
+        <a href="tasks.html" class="nav-link" data-page="tasks">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/>
+          </svg>
+          Tasks
+        </a>
+        <a href="calendar.html" class="nav-link" data-page="calendar">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M19 3h-4.18C14.4 1.84 13.3 1 12 1c-1.3 0-2.4.84-2.82 2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 0c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm2 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/>
+          </svg>
+          Calendar
+        </a>
+        <a href="timeclock.html" class="nav-link" data-page="timeclock">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/>
+          </svg>
+          Time Clock
+        </a>
+        <a href="insights.html" class="nav-link active" data-page="insights">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z"/>
+          </svg>
+          Insights
+        </a>
+        <a href="leaderboard.html" class="nav-link" data-page="leaderboard">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M3 17v2h6v-2H3zM3 5v2h10V5H3zm10 16v-2h8v-2h-8v-2h-2v6h2zM7 9v2H3v2h4v2h2V9H7zm14 4v-2H11v2h10zm-6-4h2V7h4V5h-4V3h-2v6z"/>
+          </svg>
+          Leaderboard
+        </a>
+        <a href="announcements.html" class="nav-link" data-page="announcements">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-7 9h-2V5h2v6zm0 4h-2v-2h2v2z"/>
+          </svg>
+          Announcements
+        </a>
+      </nav>
+
+      <div class="header-right">
+        <div class="user-menu">
+          <button class="logout-btn" id="logoutBtn">
+            <svg class="logout-icon" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.59L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/>
+            </svg>
+            Logout
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="container">
+      <!-- Page Title -->
+      <div class="page-header">
+        <h1 class="page-title">Insights Dashboard</h1>
+        <p class="page-subtitle">Analyze your performance and productivity trends</p>
+      </div>
+
+      <!-- Insights Content Wrapper -->
+      <div class="dashboard-grid">
+        <!-- Loading State -->
+        <div id="loading" class="loading">
+          <div class="loading-spinner"></div>
+          <p>Loading insights data...</p>
+        </div>
+
+        <!-- Main Content (hidden until loaded) -->
+        <div id="insightsContent" style="display: none;">
+          <!-- Time Period Selector -->
+          <div class="period-selector">
+            <div class="section-header">
+              <svg class="section-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M19 3h-4.18C14.4 1.84 13.3 1 12 1c-1.3 0-2.4.84-2.82 2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 0c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm2 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z" 
+                      fill="#2563eb"/>
+              </svg>
+              <h3>VIEW PERIOD</h3>
+            </div>
+            <div class="period-buttons">
+              <button class="period-btn active" data-period="7">LAST 7 DAYS</button>
+              <button class="period-btn" data-period="30">LAST 30 DAYS</button>
+              <button class="period-btn" data-period="90">LAST 90 DAYS</button>
+            </div>
+          </div>
+
+          <!-- Key Metrics -->
+          <div class="metrics-section">
+            <div class="section-header">
+              <svg class="section-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z" 
+                      fill="#2563eb"/>
+              </svg>
+              <h3>KEY METRICS</h3>
+            </div>
+            <div class="metrics-grid">
+              <div class="metric-card">
+                <div class="metric-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 3v18h18"/>
+                    <path d="M18 17V9"/>
+                    <path d="M13 17V5"/>
+                    <path d="M8 17v-3"/>
+                  </svg>
+                </div>
+                <div class="metric-value" id="totalTasks">0</div>
+                <div class="metric-label">TOTAL TASKS</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                    <polyline points="22 4 12 14.01 9 11.01"/>
+                  </svg>
+                </div>
+                <div class="metric-value" id="completedTasks">0</div>
+                <div class="metric-label">COMPLETED</div>
+              </div>
+              <div class="metric-card highlight">
+                <div class="metric-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"/>
+                    <polyline points="12 6 12 12 16 14"/>
+                  </svg>
+                </div>
+                <div class="metric-value" id="totalHours">0</div>
+                <div class="metric-label">HOURS WORKED</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Charts Grid -->
+          <div class="charts-section">
+            <!-- Task Completion Chart -->
+            <div class="chart-card">
+              <div class="chart-header">
+                <h4>TASK COMPLETION TREND</h4>
+                <div class="chart-legend">
+                  <div class="legend-item">
+                    <span class="legend-color completed"></span>
+                    <span>Completed</span>
+                  </div>
+                  <div class="legend-item">
+                    <span class="legend-color assigned"></span>
+                    <span>Tasks Due</span>
+                  </div>
+                </div>
+              </div>
+              <div class="chart-container">
+                <canvas id="taskChart"></canvas>
+              </div>
+            </div>
+
+            <!-- Productivity Chart -->
+            <div class="chart-card">
+              <div class="chart-header">
+                <h4>PRODUCTIVITY SCORE</h4>
+                <div class="chart-legend">
+                  <div class="legend-item">
+                    <span class="legend-color productivity"></span>
+                    <span>Your Score</span>
+                  </div>
+                </div>
+              </div>
+              <div class="chart-container">
+                <canvas id="productivityChart"></canvas>
+              </div>
+            </div>
+
+            <!-- Hours Worked Chart -->
+            <div class="chart-card">
+              <div class="chart-header">
+                <h4>HOURS WORKED</h4>
+                <div class="chart-legend">
+                  <div class="legend-item">
+                    <span class="legend-color hours"></span>
+                    <span>Daily Hours</span>
+                  </div>
+                </div>
+              </div>
+              <div class="chart-container">
+                <canvas id="hoursChart"></canvas>
+              </div>
+            </div>
+
+            <!-- Task Distribution Chart -->
+            <div class="chart-card">
+              <div class="chart-header">
+                <h4>TASK DISTRIBUTION</h4>
+                <div class="chart-legend">
+                  <div class="legend-item">
+                    <span class="legend-color completed"></span>
+                    <span>Completed</span>
+                  </div>
+                  <div class="legend-item">
+                    <span class="legend-color high"></span>
+                    <span>Missed</span>
+                  </div>
+                  <div class="legend-item">
+                    <span class="legend-color medium"></span>
+                    <span>Pending</span>
+                  </div>
+                  <div class="legend-item">
+                    <span class="legend-color assigned"></span>
+                    <span>Tasks Due</span>
+                  </div>
+                </div>
+              </div>
+              <div class="chart-container">
+                <canvas id="typeChart"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- End insightsContent -->
+      </div>
+    </div>
+  </main>
+
+  <!-- Authentication Script -->
+  <script src="../../scripts/auth.js"></script>
+  
+  <!-- Page script -->
+  <script src="../../scripts/insights.js"></script>
+  
+  <!-- Header functionality -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Initialize authentication
+      initAuth({ nameElementId: 'headerEmployeeName' });
+    });
+  </script>
+</body>
+</html>
